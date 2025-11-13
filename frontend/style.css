@@ -1,0 +1,145 @@
+/* ===== General Page Layout ===== */
+body {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  background: #fff0f0;
+  padding-top: 70px;
+  margin: 0;
+}
+
+/* ===== Headings ===== */
+h1 {
+  color: tomato;
+  margin-bottom: 10px;
+}
+
+h3 {
+  color: #444;
+  margin-bottom: 20px;
+}
+
+/* ===== Input fields ===== */
+input {
+  display: block;
+  margin: 10px auto;
+  padding: 10px;
+  width: 220px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+/* ===== Buttons ===== */
+button {
+  background: tomato;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #ff6347;
+  transform: scale(1.05);
+}
+
+/* ===== Paragraph and Links ===== */
+p {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #333;
+}
+
+a {
+  color: tomato;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Error message ===== */
+#msg {
+  color: red;
+  font-weight: bold;
+  margin-top: 10px;
+}
+#difficulty-section {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+#difficulty-section button {
+  margin: 5px;
+}
+
+
+/* ===== Leaderboard Tables ===== */
+table {
+  width: 85%;
+  margin: 30px auto;
+  border-collapse: separate;
+  border-spacing: 0 8px; /* Adds space between rows */
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Header row styling */
+thead {
+  background-color: tomato;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 17px;
+}
+
+/* Table cells */
+th, td {
+  padding: 15px 20px; /* bigger padding for comfort */
+  text-align: center;
+  font-size: 16px;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+/* Give rows a card-like feel */
+tbody tr {
+  background-color: #fff8f8;
+  border-radius: 10px;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Alternate row colors */
+tbody tr:nth-child(even) {
+  background-color: #fff2f2;
+}
+
+/* Hover effect for better interactivity */
+tbody tr:hover {
+  background-color: #ffe5e0;
+  transform: scale(1.01);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Column headers */
+th {
+  background-color: tomato;
+  color: white;
+  border: none;
+}
+
+/* Headings above tables */
+h2 {
+  margin-top: 40px;
+  color: #e64a19;
+  text-shadow: 1px 1px #ffd5d5;
+}
+
+
+

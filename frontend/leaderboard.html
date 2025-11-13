@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Leaderboard</h1>
+
+  <button onclick="backToGame()">Back to Game</button>
+
+  <h2>All Saved Scores</h2>
+  <table border="1" style="margin:0 auto; border-collapse:collapse;">
+    <thead>
+      <tr>
+        <th>SN</th>
+        <th>Username</th>
+        <th>Difficulty</th>
+        <th>Score</th>
+        <th>Time</th>
+      </tr>
+    </thead>
+    <tbody id="scoresBody"></tbody>
+  </table>
+
+  <h2>Total Score per User</h2>
+  <table border="1" style="margin:0 auto; border-collapse:collapse;">
+    <thead>
+      <tr>
+        <th>Username</th>
+        <th>Total Score</th>
+      </tr>
+    </thead>
+    <tbody id="totalsBody"></tbody>
+  </table>
+
+ <script>
+  // Get current logged-in username from localStorage
+  const currentUser = localStorage.getItem('username');
+
+  // If no user is logged in, send back to login/game page
+  if (!currentUser) {
+    alert('No user logged in. Please log in first.');
+    window.location = 'index.html'; // or 'game.html'
+  }
+
+  // When page loads, get scores from backend
+  window.onload = loadLeaderboard;
+
+  // get all saved scores from the backend (read_scores.php)
+  function loadLeaderboard() {
+    fetch('../backend/read_scores.php')
+      .then(res => res.json())
+      .then(data => {
+        console.log('Leaderboard data:', data); 
+
+        // All users and --Filter entries ONLY for this user
+        const allEntries = Array.isArray(data.entries)
+          ? data.entries
+          : Object.values(data.entries || {});
+
+          // Filter entries ONLY for this user
+        const myEntries = allEntries.filter(item => item.username === currentUser);
+
+        // Show only this user's entries & total
+        // call function nad fills the first table with all the current user’s scores
+        showEntries(myEntries);
+        // fills the second table with this user’s total combined score.
+        showMyTotal(data.totals, currentUser);
+      })
+      .catch(err => {
+        console.error('Leaderboard error:', err);
+        alert('Could not load leaderboard.');
+      });
+  }
+
+  /// receives a list/array of score called entries
+  function showEntries(entries) {
+    //table body where rows will be added or displayed.
+    const tbody = document.getElementById('scoresBody');
+        // removes any old rows) so you don’t duplicate rows
+    tbody.innerHTML = '';
+
+
+      // If user has no saved scores
+    if (!entries || entries.length === 0) {
+      //Creates a new <tr> row, puts one big cell (<td>) inside it that says: //
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td colspan="5">No scores saved yet for ' + currentUser + '.</td>';
+      tbody.appendChild(tr);
+      return;
+    }
+
+    // Goes through every element in entries one by one
+    entries.forEach((item, index) => {
+      //For each score, make a new <tr> table row.
+      const tr = document.createElement('tr');
+
+      const username   = item.username || 'unknown';
+      const difficulty = item.difficulty || '';
+      const score      = item.score ?? 0;
+      const time       = item.time || '';
+
+      //This fills five <td> cells in one row:
+      tr.innerHTML =
+        '<td>' + (index + 1) + '</td>' +
+        '<td>' + username + '</td>' +
+        '<td>' + difficulty + '</td>' +
+        '<td>' + score + '</td>' +
+        '<td>' + time + '</td>';
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  // Show ONLY this user's total score
+  function showMyTotal(totals, username) {
+    const tbody = document.getElementById('totalsBody');
+    tbody.innerHTML = '';
+
+    if (!totals || !totals[username]) {
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td>' + username + '</td>' +
+        '<td>0</td>';
+      tbody.appendChild(tr);
+      return;
+    }
+
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td>' + username + '</td>' +
+      '<td>' + totals[username] + '</td>';
+    tbody.appendChild(tr);
+  }
+
+  function backToGame() {
+    window.location = 'game.html';
+  }
+</script>
+
+
+</body>
+</html>

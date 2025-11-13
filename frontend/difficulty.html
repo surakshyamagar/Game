@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Difficulty</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🍅 Banana Math Game</h1>
+  <h3 id="welcome"></h3>
+
+  <h3>Select Difficulty</h3>
+
+  <button onclick="chooseDifficulty('easy')">Easy</button>
+  <button onclick="chooseDifficulty('medium')">Medium</button>
+  <button onclick="chooseDifficulty('hard')">Hard</button>
+
+  <p style="margin-top:20px;">
+    After choosing, the Banana puzzle game will start.
+  </p>
+
+  <script>
+    // Check logged-in user (virtual identity)
+    let username = localStorage.getItem('username');
+    if (!username) {
+      // if user not logged in, go back to login
+      window.location = 'index.html';
+    } else {
+      document.getElementById('welcome').innerText = 'Welcome, ' + username + '!';
+    }
+
+    function chooseDifficulty(level) {
+      // Save difficulty so game.html can read it
+      localStorage.setItem('difficulty', level);
+      // Go to game page
+      window.location = 'game.html';
+    }
+  </script>
+</body>
+</html>

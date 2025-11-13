@@ -1,0 +1,56 @@
+[
+    {
+        "username": "pcps",
+        "difficulty": "easy",
+        "score": 1,
+        "time": "2025-11-11 18:50:29"
+    },
+    {
+        "username": "pcps",
+        "difficulty": "hard",
+        "score": 3,
+        "time": "2025-11-11 18:50:54"
+    },
+    {
+        "username": "surakshya",
+        "difficulty": "easy",
+        "score": 1,
+        "time": "2025-11-11 18:54:17"
+    },
+    {
+        "username": "surakshya",
+        "difficulty": "easy",
+        "score": 1,
+        "time": "2025-11-11 18:54:32"
+    },
+    {
+        "username": "surakshya",
+        "difficulty": "easy",
+        "score": 2,
+        "time": "2025-11-11 18:56:51"
+    },
+    {
+        "username": "surakshya",
+        "difficulty": "medium",
+        "score": 2,
+        "time": "2025-11-12 16:26:38"
+    },
+    {
+        "username": "surakshya",
+        "difficulty": "hard",
+        "score": 3,
+        "time": "2025-11-12 16:27:51"
+    },
+    {
+        "username": "surakshya",
+        "difficulty": "hard",
+        "score": 6,
+        "time": "2025-11-12 16:28:11"
+    },
+    {
+        "username": "sujita",
+        "difficulty": "hard",
+        "score": 6,
+        "time": "2025-11-12 16:30:17"
+    }
+]

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+
+  <!-- link css  -->
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <h1>Math Game</h1>
+  <h3>Login</h3>
+
+  <div>
+      <input type="text" id="username" placeholder="Enter Username">
+      <input type="password" id="password" placeholder="Enter Password">
+      <button onclick="login()">Login</button>
+  </div>
+
+  <p id="msg"></p>
+
+  <script>
+    function login() {
+      let username = document.getElementById('username').value;
+      let password = document.getElementById('password').value;
+
+      // Send data to backend PHP service
+      fetch('../backend/auth_service.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: 'username=' + username + '&password=' + password
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.status === 'success') {
+          localStorage.setItem('username', username); // store username
+          window.location = 'difficulty.html'; // open game page
+        } else {
+          document.getElementById('msg').innerText = 'Login failed!';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

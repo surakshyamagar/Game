@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+
+    <link rel = "stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Register</h1>
+    <h3>Welcome!</h3>
+
+    <div>
+        <input type="text" id="username" placeholder="Enter Username">
+        <input type="password" id="password" placeholder="Enter Password">
+        <button onclick="register()">Register</button>
+    </div>
+
+    <div>
+        <p>Already have an account? <a href="index.html">Login here</a></p>
+    </div>
+
+    <script>
+        function register() {
+            // 1) Read values from input boxes
+            let username = document.getElementById('username').value;
+            let password = document.getElementById('password').value;
+
+            // 2) Send data to backend as JSON
+            fetch('../backend/register_service.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({   // JS object → JSON string
+                    username: username,
+                    password: password
+                })
+            })
+            .then(res => res.json())      // JSON string → JS object
+            .then(data => {
+                alert(data.message);      // show message from PHP
+
+                if (data.status == 'success') {
+                    window.location = 'index.html'; // go to login page
+                }
+            })
+            .catch(() => {
+                alert('Could not connect to server.');
+            });
+        }
+    </script>
+</body>
+</html>

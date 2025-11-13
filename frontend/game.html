@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banana Puzzle Game 🍅🍌</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🍅 Math Game (Banana API)</h1>
+  <h3 id="welcome"></h3>
+
+  <p>Difficulty: <strong><span id="currentDifficulty"></span></strong></p>
+
+  <!-- Banana puzzle question -->
+  <div id="questionBox">
+    <!-- Banana puzzle image and instruction will appear here -->
+  </div>
+
+  <!-- Answer input -->
+  <input type="number" id="answer" placeholder="Enter your answer">
+  <button onclick="submitAnswer()">Submit</button>
+  <button onclick="newQuestion()">Next Puzzle</button>
+
+  <!-- Score and result -->
+  <h3>Score: <span id="score">0</span></h3>
+  <p id="result"></p>
+
+  <button onclick="saveScore()">Save My Score</button>
+  <br><br>
+  <button onclick="backToDifficulty()">Change Difficulty</button>
+
+
+  <button onclick="window.location='leaderboard.html'">View Leaderboard</button>
+
+  <button onclick="logoutUser()">Logout</button>
+
+
+  <script>
+  // ----- Get username and difficulty -----
+  let username = localStorage.getItem('username');
+  if (!username) {
+    window.location = 'index.html';
+  }
+
+  let difficulty = localStorage.getItem('difficulty');
+  if (!difficulty) {
+    window.location = 'difficulty.html';
+  }
+
+  document.getElementById('welcome').innerText = 'Welcome, ' + username + '!';
+  document.getElementById('currentDifficulty').innerText = difficulty;
+
+  // ===== SCORE KEY: per user + per difficulty =====
+  // Example: score_sujita_easy, score_sujita_medium, score_sujita_hard
+  const SCORE_KEY = 'score_' + username + '_' + difficulty;
+
+  // Try to load previous score for THIS user + THIS difficulty
+  let savedScore = localStorage.getItem(SCORE_KEY);
+  let score = savedScore ? parseInt(savedScore, 10) : 0;
+  document.getElementById('score').innerText = score;
+
+  let correctAnswer = null;   // from Banana API
+
+  // When page loads, immediately get first puzzle
+  window.onload = newQuestion;
+
+  // ----- Load new Banana puzzle -----
+  function newQuestion() {
+    fetch('https://marcconrad.com/uob/banana/api.php?out=json')
+      .then(res => res.json())
+      .then(data => {
+        correctAnswer = data.solution;
+
+        document.getElementById('questionBox').innerHTML =
+          '<p>Look at the puzzle and enter the missing number:</p>' +
+          '<img src="' + data.question +
+          '" alt="Banana puzzle" style="max-width:300px; display:block; margin:10px auto;">';
+
+        document.getElementById('result').innerText = '';
+        document.getElementById('answer').value = '';
+      })
+      .catch(err => {
+        console.error(err);
+        document.getElementById('questionBox').innerText =
+          '⚠️ Could not load Banana API question.';
+      });
+  }
+
+  // ----- Check answer and update score -----
+  function submitAnswer() {
+    let ansText = document.getElementById('answer').value;
+    let ans = parseInt(ansText, 10);
+
+    if (ansText.trim() === '' || isNaN(ans)) {
+      document.getElementById('result').innerText = 'Please enter a number.';
+      return;
+    }
+
+    if (ans === correctAnswer) {
+      let points = 1;
+      if (difficulty === 'medium') points = 2;
+      if (difficulty === 'hard') points = 3;
+
+      score += points;
+
+      document.getElementById('result').innerText =
+        '✅ Correct! You earned +' + points + ' point(s).';
+    } else {
+      document.getElementById('result').innerText =
+        '❌ Wrong! The correct answer was ' + correctAnswer;
+    }
+
+    document.getElementById('score').innerText = score;
+
+    // Save score for THIS user + THIS difficulty
+    localStorage.setItem(SCORE_KEY, score);
+  }
+
+  // ----- Save score in backend -----
+  function saveScore() {
+    fetch('../backend/score_service.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: 'username=' + encodeURIComponent(username) +
+            '&score=' + encodeURIComponent(score) +
+            '&difficulty=' + encodeURIComponent(difficulty)
+    })
+      .then(res => res.json())
+      .then(data => {
+        alert(data.message);
+      })
+      .catch(() => {
+        alert('Error saving score.');
+      });
+  }
+
+  function logoutUser() {
+  if (confirm("Are you sure you want to log out?")) {
+    // Clear username
+    localStorage.removeItem('username');
+    localStorage.removeItem('difficulty');
+    
+    // Remove all saved scores (any key starting with 'score_')
+    for (let key in localStorage) {
+      if (key.startsWith('score_')) {
+        localStorage.removeItem(key);
+      }
+    }
+
+    // Redirect to login page
+    window.location = 'index.html';
+  }
+}
+
+
+  // ----- Go back to difficulty page -----
+  function backToDifficulty() {
+    window.location = 'difficulty.html';
+  }
+</script>
+
+</body>
+</html>
