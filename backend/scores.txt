@@ -52,5 +52,11 @@
         "difficulty": "hard",
         "score": 6,
         "time": "2025-11-12 16:30:17"
+    },
+    {
+        "username": "sujita",
+        "difficulty": "easy",
+        "score": 1,
+        "time": "2025-11-13 04:09:18"
     }
 ]
